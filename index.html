@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WebAR Emergency Navigation System</title>
+  <meta name="description" content="WebAR Indoor Emergency Navigation System with Blue Glowing AR Arrow and Multi-Disaster Pathfinder">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div id="app">
+    <div id="home-landing-view" class="landing-overlay">
+      <div class="landing-content-card">
+        <div class="emergency-mode-pill-group">
+          <button class="mode-select-btn active" data-mode="Fire">🔥 Fire</button>
+          <button class="mode-select-btn" data-mode="Flood">🌊 Flood</button>
+          <button class="mode-select-btn" data-mode="Earthquake">🌎 Earthquake</button>
+        </div>
+
+        <h1 class="landing-title">WebAR Emergency Navigation System</h1>
+        <p class="landing-subtitle">
+          Indoor WebAR Evacuation Pathfinder featuring a <strong>Futuristic Blue Glowing AR Navigation Arrow</strong>, QR Checkpoints, and dynamic Dijkstra hazard avoidance.
+        </p>
+
+        <div class="ar-arrow-preview-box">
+          <div class="preview-glowing-arrow">🔵 ➤</div>
+          <div class="preview-text">NEON BLUE GLOWING AR ARROW ACTIVE</div>
+        </div>
+
+        <div class="landing-features-grid">
+          <div class="feature-item">
+            <div class="feature-icon" style="color: var(--neon-blue);"><i class="fa-solid fa-compass-drafting"></i></div>
+            <div class="feature-text">
+              <strong>Blue Glowing AR Arrow</strong>
+              <span>3D neon blue visual arrow pointing safe evacuation route over camera</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+            <div class="feature-text">
+              <strong>QR Checkpoint Positioning</strong>
+              <span>Instant location scanner via camera QR codes</span>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon" style="color: var(--safe-green);"><i class="fa-solid fa-route"></i></div>
+            <div class="feature-text">
+              <strong>Multi-Disaster Pathfinder</strong>
+              <span>Avoids blocked corridors in Fire, Flood & Earthquake modes</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-start-emergency" id="start-nav-btn">
+          <i class="fa-solid fa-person-running"></i> START EMERGENCY NAVIGATION
+        </button>
+      </div>
+    </div>
+
+    <header class="tactical-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">WEBAR NAVIGATION</span>
+          <span class="brand-subtitle" id="active-mode-subtitle">🔥 FIRE EMERGENCY</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="ar-view-pane">
+          <i class="fa-solid fa-camera-rotate"></i> AR View
+        </button>
+        <button class="tab-btn" data-tab="tactical-map-pane">
+          <i class="fa-solid fa-map-location-dot"></i> 3D Map
+        </button>
+        <button class="tab-btn" data-tab="command-pane">
+          <i class="fa-solid fa-tower-observation"></i> Controls
+        </button>
+      </nav>
+
+      <div class="header-actions-right">
+        <div class="header-mode-dropdown">
+          <select id="header-emergency-mode-select" class="header-select">
+            <option value="Fire">🔥 Fire</option>
+            <option value="Flood">🌊 Flood</option>
+            <option value="Earthquake">🌎 Earthquake</option>
+          </select>
+        </div>
+
+        <button class="btn-qr-scan" id="open-qr-modal-btn">
+          <i class="fa-solid fa-qrcode"></i> QR
+        </button>
+        
+        <button class="btn-sos" id="trigger-sos-btn">
+          <i class="fa-solid fa-triangle-exclamation"></i> ALARM
+        </button>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <div class="tab-pane active" id="ar-view-pane">
+        <div class="ar-container">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <canvas id="ar-canvas"></canvas>
+
+          <div class="ar-hud-overlay">
+            <div class="neon-blue-ar-card" id="nav-card">
+              <div class="glowing-blue-arrow-container">
+                <div class="blue-glow-halo"></div>
+                <div class="glowing-blue-arrow-symbol" id="nav-arrow-symbol">🔵 ➤</div>
+              </div>
+
+              <div class="ar-direction-details">
+                <div class="ar-direction-title" id="nav-direction-title">GO STRAIGHT</div>
+                <div class="ar-target-subtitle" id="nav-target-sub">Emergency Exit</div>
+              </div>
+
+              <div class="ar-distance-badge">
+                <span class="ar-distance-num" id="nav-distance-val">25</span>
+                <span class="ar-distance-unit">m</span>
+              </div>
+            </div>
+
+            <div class="mobile-next-step-bar">
+              <button class="btn-next-step-glowing" id="next-waypoint-btn">
+                <span>NEXT STEP</span> <i class="fa-solid fa-forward-step"></i>
+              </button>
+            </div>
+
+            <div class="hazard-alert-banner" id="hazard-alert-banner" style="display: none;">
+              <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
+              <span id="hazard-banner-text">HAZARD AVOIDED: Recalculated safe route to Emergency Exit!</span>
+            </div>
+
+            <div class="bottom-hud-bar">
+              <div class="hud-widgets-left">
+                <div class="compass-widget">
+                  <div class="compass-dial" id="compass-dial">
+                    <div class="compass-needle"></div>
+                  </div>
+                  <div class="compass-bearing" id="compass-bearing-text">0° N</div>
+                </div>
+
+                <div class="ar-mode-badge" id="ar-mode-badge">
+                  <i class="fa-solid fa-vr-cardboard"></i> <span id="ar-mode-text">BLUE AR ACTIVE</span>
+                </div>
+              </div>
+
+              <div class="hud-actions-right">
+                <button class="hud-btn" id="toggle-camera-btn">
+                  <i class="fa-solid fa-video"></i> <span id="cam-btn-text">Camera</span>
+                </button>
+                <button class="hud-btn" id="recenter-ar-btn">
+                  <i class="fa-solid fa-crosshairs"></i> Recenter
+                </button>
+                <button class="hud-btn exit-reached-trigger-btn" id="trigger-exit-reached-btn">
+                  <i class="fa-solid fa-door-open"></i> Exit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tactical-map-pane">
+        <aside class="map-sidebar">
+          <div class="sidebar-header">
+            <h3 class="sidebar-title">
+              <i class="fa-solid fa-sliders" style="color: var(--neon-blue);"></i> Emergency Controls
+            </h3>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-label">Emergency Mode</div>
+            <div class="mode-toggle-group">
+              <button class="sidebar-mode-btn active" data-mode="Fire">🔥 Fire</button>
+              <button class="sidebar-mode-btn" data-mode="Flood">🌊 Flood</button>
+              <button class="sidebar-mode-btn" data-mode="Earthquake">🌎 Earthquake</button>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-label">1. Current Location Checkpoint</div>
+            <div class="route-selector">
+              <div class="select-group">
+                <label>Current Position (QR Scan)</label>
+                <select class="tactical-select" id="start-node-select">
+                  <option value="lab120">Web Tech & Open Source Lab (120)</option>
+                  <option value="lab119">Software Dev & Mgt Lab (119)</option>
+                  <option value="lab121">Multimedia Lab (121)</option>
+                  <option value="lab122">Networking Lab (122)</option>
+                  <option value="cr115">Classroom 115</option>
+                  <option value="cr112">Classroom 112</option>
+                  <option value="cr101">Classroom 101</option>
+                  <option value="cr109">Classroom 109</option>
+                  <option value="cognizant_rd">R&D Innovation Centre</option>
+                </select>
+              </div>
+              <button class="btn-secondary" id="qr-scan-shortcut-btn">
+                <i class="fa-solid fa-qrcode"></i> Scan QR Location Code
+              </button>
+
+              <div class="select-group" style="margin-top: 0.6rem;">
+                <label>Target Emergency Exit</label>
+                <select class="tactical-select" id="dest-node-select">
+                  <option value="AUTO">⭐ Auto-Select Nearest Safe Exit</option>
+                  <option value="stair_west">🚪 West Fire Escape Exit</option>
+                  <option value="stair_south">🚪 South Main Fire Exit</option>
+                  <option value="stair_east">🚪 East Fire Escape Exit</option>
+                  <option value="stair_north_west">🚪 North-West Fire Exit</option>
+                  <option value="stair_north_east">🚪 North-East Fire Exit</option>
+                </select>
+              </div>
+
+              <button class="btn-primary" id="calculate-path-btn">
+                <i class="fa-solid fa-route"></i> Calculate Safe Route
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="section-label">2. Mark Hazard Blocked Areas</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+              Click any room or corridor below to mark it as BLOCKED. Dijkstra will recalculate:
+            </p>
+            <div class="hazard-toggle-list" id="hazard-toggle-list">
+            </div>
+          </div>
+        </aside>
+
+        <div class="map-view-container">
+          <canvas id="tactical-canvas"></canvas>
+
+          <div class="map-controls-floating">
+            <button class="icon-btn" id="reset-view-btn" title="Reset 3D View">
+              <i class="fa-solid fa-arrows-to-dot"></i>
+            </button>
+            <button class="icon-btn" id="toggle-perspective-btn" title="Toggle 2D Top-Down">
+              <i class="fa-solid fa-layer-group"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="command-pane">
+        <div class="grid-2col">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">
+                <i class="fa-solid fa-bullhorn" style="color: var(--warning-amber);"></i> Report Incident Hazard
+              </h3>
+            </div>
+
+            <form class="incident-form" id="incident-report-form">
+              <div class="form-group">
+                <label>Disaster Type</label>
+                <select class="form-select" id="report-type">
+                  <option value="Fire">🔥 Fire Emergency</option>
+                  <option value="Flood">🌊 Flood Water Hazard</option>
+                  <option value="Earthquake">🌎 Earthquake / Structural Rubble</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Hazard Location / Room</label>
+                <select class="form-select" id="report-location">
+                  <option value="lab119">Software Dev & Mgt Lab (119)</option>
+                  <option value="lab120">Web Tech & Open Source Lab (120)</option>
+                  <option value="central_hub">Central Lobby Junction</option>
+                  <option value="west_corridor">West Wing Corridor</option>
+                  <option value="cr109">Classroom 109 (East Wing)</option>
+                  <option value="stair_west">West Exit Door</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Hazard Details</label>
+                <textarea class="form-textarea" id="report-details" rows="3" placeholder="Describe hazard blockage, water depth, debris..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-triangle-exclamation"></i> Transmit Hazard & Recalculate Path
+              </button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3 class="panel-title">
+                <i class="fa-solid fa-list-check"></i> Active Hazard Blockages
+              </h3>
+              <span class="status-pill danger" style="padding: 0.2rem 0.6rem; font-size: 0.7rem;">
+                <span id="active-incidents-count">1 Hazard Area Blocked</span>
+              </span>
+            </div>
+
+            <div class="incident-list" id="incident-feed-list">
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="sos-modal-overlay" id="qr-modal">
+      <div class="qr-modal-card">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-qrcode"></i> Scan QR Location Checkpoint</h3>
+          <button class="btn-close-modal" id="close-qr-modal-btn">&times;</button>
+        </div>
+
+        <div class="qr-scanner-box">
+          <div id="qr-reader" style="width: 100%;"></div>
+        </div>
+
+        <div class="qr-divider">OR SELECT CHECKPOINT POSITION FOR DEMO</div>
+
+        <div class="qr-quick-options">
+          <button class="qr-opt-btn" data-qr-node="lab120">📍 QR 01: Web Tech Lab 120</button>
+          <button class="qr-opt-btn" data-qr-node="lab119">📍 QR 02: Software Lab 119</button>
+          <button class="qr-opt-btn" data-qr-node="cr115">📍 QR 03: Classroom 115</button>
+          <button class="qr-opt-btn" data-qr-node="cr101">📍 QR 04: Classroom 101</button>
+          <button class="qr-opt-btn" data-qr-node="cr109">📍 QR 05: Classroom 109</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sos-modal-overlay" id="exit-reached-modal">
+      <div class="exit-reached-card">
+        <div class="exit-success-icon">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        
+        <h2 style="font-size: 1.6rem; color: var(--safe-green);">EXIT REACHED</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">
+          Follow emergency safety instructions. You are at the safe emergency exit.
+        </p>
+
+        <div class="exit-stats-box">
+          <div class="stat-item">
+            <span class="stat-label">EVACUATION STATUS</span>
+            <span class="stat-val" style="color: var(--safe-green);">SAFE</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ROUTE DISTANCE</span>
+            <span class="stat-val" id="exit-dist-stat">25 m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">HAZARDS AVOIDED</span>
+            <span class="stat-val" id="exit-hazards-stat" style="color: var(--neon-blue);">1 AREA</span>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="restart-exit-modal-btn" style="width: 100%; background: linear-gradient(135deg, #1e293b, #0f172a); color: white; border: 1px solid var(--neon-blue);">
+          Back to Navigation
+        </button>
+      </div>
+    </div>
+
+    <div class="sos-modal-overlay" id="sos-modal">
+      <div class="sos-modal-card">
+        <div class="sos-pulse-ring">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <div>
+          <h2 style="font-size: 1.4rem; color: var(--danger-red); font-weight: 800;">EMERGENCY ALARM ACTIVE</h2>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.4rem;">
+            Audio Siren & Visual Alarm Active! Broadcasting position to Emergency Response Team.
+          </p>
+        </div>
+
+        <div style="width: 100%; background: rgba(0, 243, 255, 0.1); border: 1px solid var(--neon-blue); padding: 0.9rem; border-radius: 12px; font-family: var(--font-mono); font-size: 0.82rem; color: #fff; text-align: left;">
+          <div>BUILDING: SJT Academic Building</div>
+          <div>NAVIGATION ARROW: 🔵 BLUE GLOWING NEON ACTIVE</div>
+          <div style="color: var(--safe-green); margin-top: 0.2rem;">DIJKSTRA PATHFINDER: RUNNING</div>
+        </div>
+
+        <button class="btn-primary" id="deactivate-sos-btn" style="width: 100%; background: linear-gradient(135deg, #374151, #1f2937); color: white;">
+          Deactivate Alarm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
