@@ -1,180 +1,169 @@
-# 🔥 WebAR-Based Fire Emergency Navigation System
+<div align="center">
 
-[![Platform: WebAR](https://img.shields.io/badge/Platform-WebAR%20%7C%20Three.js-ff3b30.svg)](https://threejs.org/)
-[![Emergency: Fire](https://img.shields.io/badge/Emergency-Fire%20Evacuation-34c759.svg)]()
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F0000,50:E53935,100:FF9800&height=200&section=header&text=WebAR%20Fire%20Navigation&fontSize=42&fontColor=ffffff&fontAlignY=36&desc=Find%20the%20way%20out%20when%20the%20usual%20route%20is%20blocked&descAlignY=58&descSize=16" alt="WebAR Fire Navigation banner" width="100%">
 
-# 🔥 WebAR-Based Fire Emergency Navigation System
+![Platform](https://img.shields.io/badge/Platform-WebAR-1E88E5?style=for-the-badge)
+![Three.js](https://img.shields.io/badge/Three.js-3D-000000?style=for-the-badge&logo=threedotjs)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Status](https://img.shields.io/badge/Status-Prototype-success?style=for-the-badge)
 
-![Platform](https://img.shields.io/badge/Platform-WebAR%20%7C%20Three.js-blue)
-![Project](https://img.shields.io/badge/Project-Academic-orange)
-![Status](https://img.shields.io/badge/Status-Prototype-success)
+### [🚀 Live Demo](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/) &nbsp;•&nbsp; [💻 Source](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation) &nbsp;•&nbsp; [⚙️ Run Locally](#-run-locally) &nbsp;•&nbsp; [🗺️ Roadmap](#️-roadmap)
 
-## 📌 Project Overview
+</div>
 
-The **WebAR-Based Fire Emergency Navigation System** is a mobile-first web application prototype designed to demonstrate indoor evacuation guidance during simulated fire emergencies.
+---
 
-The system combines QR-based checkpoint identification, dynamic route calculation using Dijkstra's algorithm, interactive 3D floor visualization, and WebAR-based directional guidance to help users navigate toward an available emergency exit.
+## 📌 Overview
 
-## 🎯 Objectives
+A mobile-first web prototype for **indoor evacuation guidance** during simulated fire emergencies. Scan a QR checkpoint, mark the blocked areas, and follow a recalculated route to an exit, all in the browser with no app install.
 
-- Demonstrate indoor location identification using QR checkpoints.
-- Calculate alternative evacuation routes dynamically.
-- Avoid fire-blocked rooms and corridors.
-- Visualize indoor environments using interactive 3D models.
-- Provide directional navigation guidance through a mobile camera interface.
+<div align="center">
+<table>
+<tr>
+<td align="center" width="25%">📷<br><b>Locate</b><br><sub>QR checkpoint or manual pick</sub></td>
+<td align="center" width="25%">🧠<br><b>Route</b><br><sub>Dijkstra avoids fire blocks</sub></td>
+<td align="center" width="25%">🏢<br><b>Visualize</b><br><sub>Interactive 3D floor plan</sub></td>
+<td align="center" width="25%">🧭<br><b>Guide</b><br><sub>Camera view with arrows</sub></td>
+</tr>
+</table>
+</div>
 
-## ✨ Key Features
+## 📱 Try It on Your Phone
 
-### 1. Home Landing Page
-- Emergency-themed user interface.
-- Start Emergency Navigation option.
+<div align="center">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://prithiga-tech.github.io/WebAR-Emergency-Navigation/" alt="QR code linking to the live demo" width="180">
+<br><sub>Scan to open the live demo, then allow camera access.</sub>
+</div>
 
-### 2. Fire Emergency Mode
-- Dedicated fire evacuation workflow.
-- Simulated emergency navigation environment.
+**60-second demo path**
 
-### 3. QR-Based Checkpoint Identification
-- Scan QR codes using the device camera.
-- Select a checkpoint manually when needed.
-- Identify the user's current indoor checkpoint.
+1. Tap **Start Emergency Navigation**.
+2. Scan a checkpoint QR, or select one manually.
+3. Choose an emergency exit.
+4. Mark a room or corridor as fire-blocked and watch the route change.
+5. Open camera navigation and follow the arrows to the exit screen.
 
-### 4. Dynamic Dijkstra Route Calculation
-- Calculates a route toward an emergency exit.
-- Avoids rooms and corridors marked as fire-blocked.
-- Recalculates the route when simulated hazards change.
-- Displays route distance.
+<!--
+## 📸 Screenshots
+Add images to docs/screenshots/, then remove these comment markers.
 
-### 5. Interactive 3D Floor Plan
-- Three-dimensional indoor floor visualization.
-- Interactive building navigation view.
-- Visual representation of blocked areas and evacuation routes.
+| Home | 3D Floor Plan | AR Navigation |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" width="220"> | <img src="docs/screenshots/floor.png" width="220"> | <img src="docs/screenshots/ar.png" width="220"> |
+-->
 
-### 6. WebAR Directional Navigation
-- Camera-based navigation interface.
-- Direction indicators:
-  - ⬆️ Go Straight
-  - ⬅️ Turn Left
-  - ➡️ Turn Right
-- Displays distance to the selected exit.
+## ✨ Features
 
-### 7. Emergency Exit Arrival Screen
-- Displays an emergency exit reached confirmation when the destination is reached in the prototype.
+| Feature | What it does |
+|---|---|
+| 🚨 **Fire Emergency Mode** | Dedicated evacuation workflow with simulated hazards |
+| 🔳 **QR Checkpoints** | Identifies your indoor position, with manual fallback |
+| 🔀 **Dynamic Routing** | Recalculates when hazards change and shows distance |
+| 🏗️ **3D Floor Plan** | Displays blocked areas and the evacuation route |
+| ⬆️ **Directional Guidance** | Straight, left and right indicators over the camera view |
+| ✅ **Arrival Screen** | Confirms that the exit has been reached |
 
-## 🔄 System Workflow
+## 🔄 How It Works
 
-```text
-Website Landing Page
-        ↓
-Start Emergency Navigation
-        ↓
-Fire Emergency Mode
-        ↓
-Scan QR / Select Checkpoint
-        ↓
-Identify Current Location
-        ↓
-Select Emergency Exit
-        ↓
-Mark Fire-Blocked Areas
-        ↓
-Calculate Safe Route Using Dijkstra
-        ↓
-Display Interactive 3D Floor Plan
-        ↓
-Open Camera / WebAR Navigation
-        ↓
-Follow Directional Guidance
-        ↓
-Emergency Exit Reached
+```mermaid
+flowchart TD
+    A([🏠 Landing Page]) --> B[🚨 Fire Emergency Mode]
+    B --> C[📷 Scan QR / Select Checkpoint]
+    C --> D[🚪 Select Exit]
+    D --> E[🔥 Mark Blocked Areas]
+    E --> F[🧠 Dijkstra Route]
+    F --> G[🏢 3D Floor Plan]
+    G --> H[🧭 Camera Navigation]
+    H --> I([✅ Exit Reached])
+    E -. hazards change .-> F
 ```
 
-## 🛠️ Technologies Used
+<details>
+<summary><b>🧠 Routing idea, illustrated</b></summary>
+<br>
+
+The building is treated as a graph: locations are nodes, walkable paths are weighted edges. Blocked areas are left out before the shortest path is found.
+
+```mermaid
+flowchart LR
+    S((You)) ---|4 m| A((Corridor A))
+    S ---|6 m| B((Corridor B 🔥))
+    A ---|8 m| E((Exit))
+    B ---|3 m| E
+    style B fill:#E53935,color:#fff
+    style E fill:#43A047,color:#fff
+```
+
+Through B is shorter (9 m), but it is on fire, so the route goes through A (12 m).
+
+</details>
+
+## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Application structure |
-| CSS3 | User interface and styling |
-| JavaScript | Application functionality |
+| HTML5, CSS3 | Structure and styling |
+| JavaScript | Application logic |
 | Three.js | 3D floor visualization |
 | html5-qrcode | QR code scanning |
-| WebAR / Camera APIs | Camera-based navigation interface |
+| Camera APIs | WebAR-style navigation view |
 | Dijkstra's Algorithm | Shortest-path calculation |
 
 ## 📁 Project Structure
 
 ```text
 Ar Project/
-│
-├── index.html
-│
+├── index.html                 # Entry point
 ├── css/
-│   └── styles.css
-│
+│   └── styles.css             # UI styling
 └── js/
-    ├── app.js
-    ├── ar-engine.js
-    ├── navigation.js
-    ├── tactical-map.js
-    └── disaster-management.js
+    ├── app.js                 # App flow
+    ├── ar-engine.js           # Camera navigation
+    ├── navigation.js          # Route calculation
+    ├── tactical-map.js        # Floor map view
+    └── disaster-management.js # Emergency scenarios
 ```
 
-## 🚀 How to Run Locally
+## ⚙️ Run Locally
 
-### Prerequisites
-- Node.js installed.
-- A modern web browser.
-- Camera permission for camera-based features.
-
-### Steps
-
-**1. Clone the repository**
+**Requirements:** Node.js, a modern browser and camera permission.
 
 ```bash
 git clone https://github.com/Prithiga-tech/WebAR-Emergency-Navigation.git
-```
-
-**2. Open the project folder**
-
-```bash
 cd WebAR-Emergency-Navigation
-```
-
-**3. Start the local development server**
-
-```bash
 npx serve -l 8080
 ```
 
-**4. Open the application**
+Open `http://localhost:8080`.
 
-```text
-http://localhost:8080
-```
+> [!TIP]
+> Camera access works on `localhost` or HTTPS. Opening your computer's IP address over plain HTTP on a phone will block the camera, so use the live demo there.
 
-For camera-based features, use HTTPS or localhost and grant the browser camera permission.
+## 🗺️ Roadmap
 
-## 🌐 Live Demo
+- [ ] 🔊 Voice-guided directions
+- [ ] 📳 Vibration alerts at turns and hazards
+- [ ] 📴 Offline mode (PWA)
+- [ ] ♿ Step-free routes and a high-contrast theme
+- [ ] 🏬 Multi-floor evacuation
+- [ ] 📡 Real-time indoor positioning
+- [ ] 🚒 Building emergency system integration
 
-[Open WebAR-Based Fire Emergency Navigation System](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/)
+## 🤝 Contributing
 
-## 💻 Source Code
+Ideas and fixes are welcome. Fork the repository, create a branch and open a pull request.
 
-[View Project on GitHub](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
+> [!WARNING]
+> This is an academic prototype with simulated hazards and positioning. It is **not** a certified life-safety system. Always follow official evacuation instructions.
 
-## 🔮 Future Enhancements
+<div align="center">
 
-- Real-time indoor positioning integration.
-- Improved floor-level navigation.
-- More realistic 3D building environments.
-- Multi-floor evacuation support.
-- Integration with building emergency management systems.
-- Enhanced accessibility and voice guidance.
+**⭐ If you find this project useful, consider starring the repository.**
 
-## ⚠️ Disclaimer
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F0000,50:E53935,100:FF9800&height=100&section=footer" alt="" width="100%">
 
-This project is an academic prototype developed for educational and demonstration purposes. Fire hazards, indoor positioning, route calculations, and navigation guidance are simulated or dependent on the implemented prototype functionality.
+</div>
 
-It is not a certified emergency response or life-safety system and must not be used as a substitute for official evacuation instructions.
 
 ## 👨‍💻 Project Information
 
