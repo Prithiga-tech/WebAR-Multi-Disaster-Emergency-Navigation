@@ -21,7 +21,7 @@ The **Multi-Disaster WebAR Indoor Emergency Navigation System** is a mobile-firs
 
 The system is designed for buildings where multiple floors share the same or similar floor layouts.
 
-It uses **QR-code-based checkpoint identification** to determine the user's floor and indoor location. Based on the selected disaster scenario and simulated blocked areas, the navigation system can calculate an alternative route toward an available emergency exit.
+It uses **QR-code-based checkpoint identification or We can choose the locations from the options in the Applications** to determine the user's floor and indoor location. Based on the selected disaster scenario and simulated blocked areas, the navigation system can calculate an alternative route toward an available emergency exit.
 
 The project aims to support three major disaster scenarios:
 
