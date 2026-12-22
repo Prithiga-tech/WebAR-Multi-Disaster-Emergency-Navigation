@@ -1,176 +1,316 @@
+# 🏢 Multi-Disaster WebAR Indoor Emergency Navigation System
+
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F0000,50:E53935,100:FF9800&height=200&section=header&text=WebAR%20Fire%20Navigation&fontSize=42&fontColor=ffffff&fontAlignY=36&desc=Find%20the%20way%20out%20when%20the%20usual%20route%20is%20blocked&descAlignY=58&descSize=16" alt="WebAR Fire Navigation banner" width="100%">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D47A1,50:1565C0,100:00BCD4&height=200&section=header&text=Smart%20Disaster%20Navigation&fontSize=38&fontColor=ffffff&fontAlignY=36&desc=QR-Based%20Indoor%20Emergency%20Evacuation%20System&descAlignY=58&descSize=16" alt="Smart Disaster Navigation Banner" width="100%">
 
 ![Platform](https://img.shields.io/badge/Platform-WebAR-1E88E5?style=for-the-badge)
-![Three.js](https://img.shields.io/badge/Three.js-3D-000000?style=for-the-badge&logo=threedotjs)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Status](https://img.shields.io/badge/Status-Prototype-success?style=for-the-badge)
+![Technology](https://img.shields.io/badge/Technology-Three.js-black?style=for-the-badge&logo=threedotjs)
+![Navigation](https://img.shields.io/badge/Navigation-QR%20Based-success?style=for-the-badge)
+![Project](https://img.shields.io/badge/Project-Academic%20Prototype-orange?style=for-the-badge)
 
-### [🚀 Live Demo](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/) &nbsp;•&nbsp; [💻 Source](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation) &nbsp;•&nbsp; [⚙️ Run Locally](#-run-locally) &nbsp;•&nbsp; [🗺️ Roadmap](#️-roadmap)
+### 🚀 [Live Demo](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/) | 💻 [GitHub Repository](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
 
 </div>
 
 ---
 
-## 📌 Overview
+## 📌 Project Overview
 
-A mobile-first web prototype for **indoor evacuation guidance** during simulated fire emergencies. Scan a QR checkpoint, mark the blocked areas, and follow a recalculated route to an exit, all in the browser with no app install.
+The **Multi-Disaster WebAR Indoor Emergency Navigation System** is a mobile-first web application concept designed to guide people toward safer evacuation routes during indoor emergencies.
 
-<div align="center">
-<table>
-<tr>
-<td align="center" width="25%">📷<br><b>Locate</b><br><sub>QR checkpoint or manual pick</sub></td>
-<td align="center" width="25%">🧠<br><b>Route</b><br><sub>Dijkstra avoids fire blocks</sub></td>
-<td align="center" width="25%">🏢<br><b>Visualize</b><br><sub>Interactive 3D floor plan</sub></td>
-<td align="center" width="25%">🧭<br><b>Guide</b><br><sub>Camera view with arrows</sub></td>
-</tr>
-</table>
-</div>
+The system is designed for buildings where multiple floors share the same or similar floor layouts.
 
-## 📱 Try It on Your Phone
+It uses **QR-code-based checkpoint identification** to determine the user's floor and indoor location. Based on the selected disaster scenario and simulated blocked areas, the navigation system can calculate an alternative route toward an available emergency exit.
 
-<div align="center">
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://prithiga-tech.github.io/WebAR-Emergency-Navigation/" alt="QR code linking to the live demo" width="180">
-<br><sub>Scan to open the live demo, then allow camera access.</sub>
-</div>
+The project aims to support three major disaster scenarios:
 
-**60-second demo path**
+- 🔥 Fire emergencies
+- 🌊 Flood emergencies
+- 🌍 Earthquake emergencies
 
-1. Tap **Start Emergency Navigation**.
-2. Scan a checkpoint QR, or select one manually.
-3. Choose an emergency exit.
-4. Mark a room or corridor as fire-blocked and watch the route change.
-5. Open camera navigation and follow the arrows to the exit screen.
+It combines QR checkpoint positioning, shortest-path algorithms, interactive 3D floor visualization, and camera-based directional guidance.
 
-<!--
-## 📸 Screenshots
-Add images to docs/screenshots/, then remove these comment markers.
+## 🎯 Project Objectives
 
-| Home | 3D Floor Plan | AR Navigation |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/home.png" width="220"> | <img src="docs/screenshots/floor.png" width="220"> | <img src="docs/screenshots/ar.png" width="220"> |
--->
+- Identify the user's indoor location through QR checkpoints.
+- Support navigation across buildings with repeated floor layouts.
+- Provide disaster-specific evacuation route planning.
+- Avoid simulated hazardous or blocked areas.
+- Calculate alternative routes using pathfinding algorithms.
+- Visualize indoor routes using an interactive 3D floor plan.
+- Provide camera-based directional guidance through a mobile browser.
 
-## ✨ Features
+## 🌪️ Supported Disaster Scenarios
 
-| Feature | What it does |
-|---|---|
-| 🚨 **Fire Emergency Mode** | Dedicated evacuation workflow with simulated hazards |
-| 🔳 **QR Checkpoints** | Identifies your indoor position, with manual fallback |
-| 🔀 **Dynamic Routing** | Recalculates when hazards change and shows distance |
-| 🏗️ **3D Floor Plan** | Displays blocked areas and the evacuation route |
-| ⬆️ **Directional Guidance** | Straight, left and right indicators over the camera view |
-| ✅ **Arrival Screen** | Confirms that the exit has been reached |
-
-## 🔄 How It Works
-
-```mermaid
-flowchart TD
-    A([🏠 Landing Page]) --> B[🚨 Fire Emergency Mode]
-    B --> C[📷 Scan QR / Select Checkpoint]
-    C --> D[🚪 Select Exit]
-    D --> E[🔥 Mark Blocked Areas]
-    E --> F[🧠 Dijkstra Route]
-    F --> G[🏢 3D Floor Plan]
-    G --> H[🧭 Camera Navigation]
-    H --> I([✅ Exit Reached])
-    E -. hazards change .-> F
-```
+### 🔥 1. Fire Emergency
 
 <details>
-<summary><b>🧠 Routing idea, illustrated</b></summary>
-<br>
+<summary><b>Fire evacuation navigation</b></summary>
 
-The building is treated as a graph: locations are nodes, walkable paths are weighted edges. Blocked areas are left out before the shortest path is found.
-
-```mermaid
-flowchart LR
-    S((You)) ---|4 m| A((Corridor A))
-    S ---|6 m| B((Corridor B 🔥))
-    A ---|8 m| E((Exit))
-    B ---|3 m| E
-    style B fill:#E53935,color:#fff
-    style E fill:#43A047,color:#fff
-```
-
-Through B is shorter (9 m), but it is on fire, so the route goes through A (12 m).
+- Identify fire-blocked rooms and corridors.
+- Avoid simulated fire-affected areas.
+- Recalculate alternative evacuation routes.
+- Guide users toward an available emergency exit.
 
 </details>
 
-## 🛠️ Tech Stack
+### 🌊 2. Flood Emergency
+
+<details>
+<summary><b>Flood evacuation navigation</b></summary>
+
+- Represent water-affected areas as blocked locations.
+- Avoid simulated flooded rooms and corridors.
+- Identify alternative routes toward designated safe locations or exits.
+- Support evacuation planning based on the building layout.
+
+</details>
+
+### 🌍 3. Earthquake Emergency
+
+<details>
+<summary><b>Earthquake evacuation navigation</b></summary>
+
+- Represent damaged or unsafe areas as blocked locations.
+- Avoid simulated damaged corridors and rooms.
+- Recalculate routes around affected areas.
+- Guide users toward designated safe evacuation points.
+
+</details>
+
+> **Implementation note:** Fire navigation is the original prototype focus. Flood and earthquake modes describe the intended multi-disaster system and should be marked as implemented only after their individual hazard and routing logic has been developed and tested.
+
+## 🏢 Building Structure and Repeated Floor Concept
+
+The system is designed around a building where multiple floors have the same or similar layout.
+
+For example:
+
+- Ground Floor
+- First Floor
+- Second Floor
+- Third Floor
+
+Each floor may share the same room arrangement, corridors, staircases, and common areas.
+
+### How the system identifies a floor
+
+1. QR checkpoints are placed at designated indoor locations.
+2. Each QR code identifies a particular floor and checkpoint.
+3. When a user scans a QR code, the application identifies the corresponding floor and location.
+4. The system uses the associated floor layout to calculate the route.
+5. The user receives navigation guidance toward the designated exit or safe location.
+
+**Important:** Even when floors share the same layout, each floor needs a distinct floor identifier in its QR checkpoint data.
+
+## 📱 QR-Based Indoor Positioning
+
+QR codes act as indoor location checkpoints.
+
+Each QR code can contain information such as:
+
+```json
+{
+  "building": "Building A",
+  "floor": "Floor 2",
+  "checkpoint": "Corridor A",
+  "location_id": "F2_CP01"
+}
+```
+
+The application can use this information to identify the user's current floor and checkpoint.
+
+### QR Positioning Workflow
+
+```mermaid
+flowchart TD
+    A([Open Application]) --> B[Scan QR Code]
+    B --> C[Read Checkpoint Information]
+    C --> D[Identify Building and Floor]
+    D --> E[Identify Indoor Location]
+    E --> F[Load Corresponding Floor Layout]
+    F --> G[Start Navigation]
+```
+
+## 🔄 Complete System Workflow
+
+```mermaid
+flowchart TD
+    A([🏠 Landing Page]) --> B[📷 Scan QR Checkpoint]
+    B --> C[🏢 Identify Floor and Location]
+    C --> D[🌪️ Select Disaster Scenario]
+    D --> E{Disaster Type}
+    E -->|🔥 Fire| F[Mark Fire-Affected Areas]
+    E -->|🌊 Flood| G[Mark Flood-Affected Areas]
+    E -->|🌍 Earthquake| H[Mark Damaged Areas]
+    F --> I[🧠 Calculate Safe Route]
+    G --> I
+    H --> I
+    I --> J[🏢 Display 3D Floor Plan]
+    J --> K[🧭 Camera-Based Navigation]
+    K --> L([🚪 Safe Destination Reached])
+```
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 📷 QR Checkpoint Scanning | Identifies the user's building, floor and indoor checkpoint. |
+| 🏢 Repeated Floor Layout | Supports a building model with identical or similar floor plans. |
+| 🌪️ Multi-Disaster Concept | Designed for fire, flood and earthquake scenarios. |
+| 🧠 Dynamic Route Calculation | Uses Dijkstra's algorithm to calculate routes around blocked areas. |
+| 🏗️ 3D Floor Visualization | Displays the indoor floor layout and navigation path. |
+| 🧭 Camera-Based Guidance | Displays directional arrows over the camera interface. |
+| 🚪 Destination Guidance | Guides users toward a designated exit or safe location. |
+
+## 🧠 Pathfinding Algorithm
+
+The system uses **Dijkstra's Shortest Path Algorithm** for route calculation.
+
+The indoor building layout is represented as a graph:
+
+- **Nodes:** Rooms, corridors, checkpoints and exits.
+- **Edges:** Walkable connections between locations.
+- **Weights:** Distance between connected locations.
+- **Blocked nodes or edges:** Areas that should be excluded from route calculation.
+
+When a disaster-affected area is marked as blocked, the route calculation excludes that area and searches for an available alternative path.
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML5, CSS3 | Structure and styling |
-| JavaScript | Application logic |
-| Three.js | 3D floor visualization |
-| html5-qrcode | QR code scanning |
-| Camera APIs | WebAR-style navigation view |
+| HTML5 | Application structure |
+| CSS3 | Responsive interface and styling |
+| JavaScript | Application functionality |
+| Three.js | Interactive 3D floor visualization |
+| html5-qrcode | QR checkpoint scanning |
+| Browser Camera APIs | Camera-based navigation interface |
 | Dijkstra's Algorithm | Shortest-path calculation |
+| GitHub Pages | Website deployment |
 
 ## 📁 Project Structure
 
 ```text
 Ar Project/
-├── index.html                 # Entry point
+│
+├── index.html
+│
 ├── css/
-│   └── styles.css             # UI styling
+│   └── styles.css
+│
 └── js/
-    ├── app.js                 # App flow
-    ├── ar-engine.js           # Camera navigation
-    ├── navigation.js          # Route calculation
-    ├── tactical-map.js        # Floor map view
-    └── disaster-management.js # Emergency scenarios
+    ├── app.js
+    ├── ar-engine.js
+    ├── navigation.js
+    ├── tactical-map.js
+    └── disaster-management.js
 ```
 
 ## ⚙️ Run Locally
 
-**Requirements:** Node.js, a modern browser and camera permission.
+### Prerequisites
+
+- Node.js
+- Modern web browser
+- Camera permission for QR scanning and camera navigation
+
+### Installation
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/Prithiga-tech/WebAR-Emergency-Navigation.git
+```
+
+**2. Open the project directory**
+
+```bash
 cd WebAR-Emergency-Navigation
+```
+
+**3. Start the local server**
+
+```bash
 npx serve -l 8080
 ```
 
-Open `http://localhost:8080`.
+**4. Open the application**
 
-> [!TIP]
-> Camera access works on `localhost` or HTTPS. Opening your computer's IP address over plain HTTP on a phone will block the camera, so use the live demo there.
+```text
+http://localhost:8080
+```
 
-## 🗺️ Roadmap
+> Camera access generally requires HTTPS or localhost. For mobile testing, use the deployed HTTPS website and grant camera permission.
 
-- [ ] 🔊 Voice-guided directions
-- [ ] 📳 Vibration alerts at turns and hazards
-- [ ] 📴 Offline mode (PWA)
-- [ ] ♿ Step-free routes and a high-contrast theme
-- [ ] 🏬 Multi-floor evacuation
-- [ ] 📡 Real-time indoor positioning
-- [ ] 🚒 Building emergency system integration
+## 📸 Screenshots
 
-## 🤝 Contributing
+Add actual application screenshots to:
 
-Ideas and fixes are welcome. Fork the repository, create a branch and open a pull request.
+```text
+docs/
+└── screenshots/
+    ├── home.png
+    ├── qr-scanner.png
+    ├── floor-plan.png
+    └── navigation.png
+```
 
-> [!WARNING]
-> This is an academic prototype with simulated hazards and positioning. It is **not** a certified life-safety system. Always follow official evacuation instructions.
+## 🌐 Live Demo
 
-<div align="center">
+**Website:**  
+https://prithiga-tech.github.io/WebAR-Emergency-Navigation/
 
-**⭐ If you find this project useful, consider starring the repository.**
+**GitHub Repository:**  
+https://github.com/Prithiga-tech/WebAR-Emergency-Navigation
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F0000,50:E53935,100:FF9800&height=100&section=footer" alt="" width="100%">
+## 🗺️ Future Enhancements
 
-</div>
+- [ ] Complete dedicated fire, flood and earthquake navigation modes.
+- [ ] QR-based multi-floor identification.
+- [ ] Building-wide floor management.
+- [ ] Multi-floor evacuation route calculation.
+- [ ] Voice-guided evacuation instructions.
+- [ ] Vibration alerts for hazards and turns.
+- [ ] Improved indoor positioning.
+- [ ] Offline support using Progressive Web App technology.
+- [ ] Accessibility-focused navigation.
+- [ ] Integration with building emergency management systems.
 
+## ⚠️ Safety Disclaimer
+
+This is an academic prototype intended for educational and demonstration purposes.
+
+Hazard information, indoor positioning, floor layouts and route calculations may be simulated or limited by the implemented functionality.
+
+The system is not a certified life-safety or emergency response solution. It must not replace official evacuation procedures, building emergency plans, or instructions from emergency personnel.
 
 ## 👨‍💻 Project Information
 
-**Project Title:** WebAR-Based Fire Emergency Navigation System
+**Project Title:** Multi-Disaster WebAR Indoor Emergency Navigation System
 
-**Category:** Web Development | Augmented Reality | Emergency Navigation
+**Category:** Web Development | WebAR | 3D Visualization | Disaster Management
 
-**Repository:** [GitHub](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
+**Application Type:** Mobile-First Web Application
 
-**Live Application:** [View Project](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/)
+**Development Status:** Academic Prototype
+
+**Source Code:** [GitHub Repository](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
+
+**Live Application:** [Open Live Demo](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/)
+
+---
+
+## 👩‍💻 Developed By
+
+**Prithiga-Tech**  
+[GitHub Profile](https://github.com/Prithiga-tech)
+
+<div align="center">
+
+**⭐ If you find this project interesting, consider starring the repository!**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D47A1,50:1565C0,100:00BCD4&height=100&section=footer" alt="Footer Banner" width="100%">
+
+</div>
