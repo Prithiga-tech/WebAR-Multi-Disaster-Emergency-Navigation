@@ -2,11 +2,11 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D47A1,50:1565C0,100:00BCD4&height=200&section=header&text=Smart%20Disaster%20Navigation&fontSize=38&fontColor=ffffff&fontAlignY=36&desc=QR-Based%20Indoor%20Emergency%20Evacuation%20System&descAlignY=58&descSize=16" alt="Smart Disaster Navigation Banner" width="100%">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D47A1,50:1565C0,100:00BCD4&height=200&section=header&text=Smart%20Disaster%20Navigation&fontSize=38&fontColor=ffffff&fontAlignY=36&desc=Flexible%20Indoor%20Emergency%20Evacuation%20System&descAlignY=58&descSize=16" alt="Smart Disaster Navigation Banner" width="100%">
 
 ![Platform](https://img.shields.io/badge/Platform-WebAR-1E88E5?style=for-the-badge)
 ![Technology](https://img.shields.io/badge/Technology-Three.js-black?style=for-the-badge&logo=threedotjs)
-![Navigation](https://img.shields.io/badge/Navigation-QR%20Based-success?style=for-the-badge)
+![Navigation](https://img.shields.io/badge/Navigation-Options%20%26%20QR-success?style=for-the-badge)
 ![Project](https://img.shields.io/badge/Project-Academic%20Prototype-orange?style=for-the-badge)
 
 ### 🚀 [Live Demo](https://prithiga-tech.github.io/WebAR-Multi-Disaster-Emergency-Navigation/) | 💻 [GitHub Repository](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
@@ -21,7 +21,7 @@ The **Multi-Disaster WebAR Indoor Emergency Navigation System** is a mobile-firs
 
 The system is designed for buildings where multiple floors share the same or similar floor layouts.
 
-It uses **QR-code-based checkpoint identification or We can choose the locations from the options in the Applications** to determine the user's floor and indoor location. Based on the selected disaster scenario and simulated blocked areas, the navigation system can calculate an alternative route toward an available emergency exit.
+By default, users can identify their floor and indoor location by selecting from the application's location options. They can also scan a QR checkpoint as an alternative method. Based on the selected disaster scenario and simulated blocked areas, the navigation system calculates a route toward an available emergency exit.
 
 The project aims to support three major disaster scenarios:
 
@@ -29,11 +29,11 @@ The project aims to support three major disaster scenarios:
 - 🌊 Flood emergencies
 - 🌍 Earthquake emergencies
 
-It combines QR checkpoint positioning, shortest-path algorithms, interactive 3D floor visualization, and camera-based directional guidance.
+It combines default location selection, optional QR checkpoint positioning, shortest-path algorithms, interactive 3D floor visualization, and camera-based directional guidance.
 
 ## 🎯 Project Objectives
 
-- Identify the user's indoor location through QR checkpoints.
+- Identify the user's indoor location through location options or optional QR checkpoints.
 - Support navigation across buildings with repeated floor layouts.
 - Provide disaster-specific evacuation route planning.
 - Avoid simulated hazardous or blocked areas.
@@ -92,19 +92,26 @@ For example:
 
 Each floor may share the same room arrangement, corridors, staircases, and common areas.
 
-### How the system identifies a floor
+### How the system identifies a location
 
-1. QR checkpoints are placed at designated indoor locations.
-2. Each QR code identifies a particular floor and checkpoint.
-3. When a user scans a QR code, the application identifies the corresponding floor and location.
-4. The system uses the associated floor layout to calculate the route.
-5. The user receives navigation guidance toward the designated exit or safe location.
+The application offers two supported positioning methods:
 
-**Important:** Even when floors share the same layout, each floor needs a distinct floor identifier in its QR checkpoint data.
+1. **Location selection (default):** The user chooses the building, floor and indoor location from the available options.
+2. **QR checkpoint scanning (optional):** The user scans a QR code placed at a designated indoor location.
 
-## 📱 QR-Based Indoor Positioning
+Both methods identify the user's floor and indoor location, after which the system loads the associated floor layout and calculates the route to the designated exit or safe location.
 
-QR codes act as indoor location checkpoints.
+**Important:** Even when floors share the same layout, each floor needs a distinct floor identifier.
+
+## 📱 Indoor Positioning
+
+### Location Selection
+
+Location selection is the default positioning method. The application presents available buildings, floors and locations as selectable options, allowing users to choose their current position without a camera or QR code.
+
+### Optional QR Checkpoints
+
+QR codes can also act as indoor location checkpoints.
 
 Each QR code can contain information such as:
 
@@ -119,25 +126,30 @@ Each QR code can contain information such as:
 
 The application can use this information to identify the user's current floor and checkpoint.
 
-### QR Positioning Workflow
+### Indoor Positioning Workflow
 
 ```mermaid
 flowchart TD
-    A([Open Application]) --> B[Scan QR Code]
-    B --> C[Read Checkpoint Information]
-    C --> D[Identify Building and Floor]
-    D --> E[Identify Indoor Location]
-    E --> F[Load Corresponding Floor Layout]
-    F --> G[Start Navigation]
+    A([Open Application]) --> B{Choose Positioning Method}
+    B -->|Default| C[Select Building, Floor and Location]
+    B -->|Optional| D[Scan QR Checkpoint]
+    D --> E[Read Checkpoint Information]
+    C --> F[Identify Indoor Location]
+    E --> F
+    F --> G[Load Corresponding Floor Layout]
+    G --> H[Start Navigation]
 ```
 
 ## 🔄 Complete System Workflow
 
 ```mermaid
 flowchart TD
-    A([🏠 Landing Page]) --> B[📷 Scan QR Checkpoint]
-    B --> C[🏢 Identify Floor and Location]
+    A([🏠 Landing Page]) --> B{Choose Indoor Location}
+    B -->|Default| C[📍 Select Building, Floor and Location]
+    B -->|Optional| M[📷 Scan QR Checkpoint]
+    M --> N[🏢 Read Building, Floor and Location]
     C --> D[🌪️ Select Disaster Scenario]
+    N --> D
     D --> E{Disaster Type}
     E -->|🔥 Fire| F[Mark Fire-Affected Areas]
     E -->|🌊 Flood| G[Mark Flood-Affected Areas]
@@ -154,7 +166,8 @@ flowchart TD
 
 | Feature | Description |
 |---|---|
-| 📷 QR Checkpoint Scanning | Identifies the user's building, floor and indoor checkpoint. |
+| 📍 Location Selection | Uses selectable building, floor and location options as the default method. |
+| 📷 Optional QR Scanning | Identifies a checkpoint when QR scanning is preferred or available. |
 | 🏢 Repeated Floor Layout | Supports a building model with identical or similar floor plans. |
 | 🌪️ Multi-Disaster Concept | Designed for fire, flood and earthquake scenarios. |
 | 🧠 Dynamic Route Calculation | Uses Dijkstra's algorithm to calculate routes around blocked areas. |
@@ -212,7 +225,7 @@ Ar Project/
 
 - Node.js
 - Modern web browser
-- Camera permission for QR scanning and camera navigation
+- Camera permission for optional QR scanning and camera navigation
 
 ### Installation
 
@@ -248,8 +261,8 @@ http://localhost:8080
 ### 1. Home Screen
 ![Home Screen](screenshots/home.png)
 
-### 2. QR Scanner
-![QR Scanner](screenshots/qr-scanner.png)
+### 2. Location Selection / QR Scanner
+![Location Selection / QR Scanner](screenshots/qr-scanner.png)
 
 ### 3. Disaster Selection
 ![Disaster Selection](screenshots/disaster-selection.png)
@@ -275,7 +288,7 @@ https://github.com/Prithiga-tech/WebAR-Emergency-Navigation
 ## 🗺️ Future Enhancements
 
 - [ ] Complete dedicated fire, flood and earthquake navigation modes.
-- [ ] QR-based multi-floor identification.
+- [ ] QR-assisted and manual multi-floor identification improvements.
 - [ ] Building-wide floor management.
 - [ ] Multi-floor evacuation route calculation.
 - [ ] Voice-guided evacuation instructions.
