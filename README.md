@@ -318,7 +318,7 @@ The system is not a certified life-safety or emergency response solution. It mus
 
 **Source Code:** [GitHub Repository](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
 
-**Live Application:** [Open Live Demo](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/)
+**Live Application:** [Open Live Demo](https://prithiga-tech.github.io/WebAR-Multi-Disaster-Emergency-Navigation/)
 
 ---
 
