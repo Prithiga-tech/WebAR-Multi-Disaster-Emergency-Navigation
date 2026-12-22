@@ -243,11 +243,28 @@ http://localhost:8080
 ```
 
 > Camera access generally requires HTTPS or localhost. For mobile testing, use the deployed HTTPS website and grant camera permission.
+>
 > 
 ## 📸 Project Screenshots
 
-### Home Screen
+### 1. Home Screen
 ![Home Screen](screenshots/home.png)
+
+### 2. QR Scanner
+![QR Scanner](screenshots/qr-scanner.png)
+
+### 3. Disaster Selection
+![Disaster Selection](screenshots/disaster-selection.png)
+
+### 4. 3D Building Map
+![3D Building Map](screenshots/building-map.png)
+
+### 5. Emergency Navigation
+![Emergency Navigation](screenshots/navigation.png)
+
+### 6. Emergency Exit
+![Emergency Exit](screenshots/exit-screen.png)
+
 
 ## 🌐 Live Demo
 
