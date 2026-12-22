@@ -79,8 +79,6 @@ It combines QR checkpoint positioning, shortest-path algorithms, interactive 3D 
 
 </details>
 
-> **Implementation note:** Fire navigation is the original prototype focus. Flood and earthquake modes describe the intended multi-disaster system and should be marked as implemented only after their individual hazard and routing logic has been developed and tested.
-
 ## 🏢 Building Structure and Repeated Floor Concept
 
 The system is designed around a building where multiple floors have the same or similar layout.
