@@ -9,7 +9,7 @@
 ![Navigation](https://img.shields.io/badge/Navigation-QR%20Based-success?style=for-the-badge)
 ![Project](https://img.shields.io/badge/Project-Academic%20Prototype-orange?style=for-the-badge)
 
-### 🚀 [Live Demo](https://prithiga-tech.github.io/WebAR-Emergency-Navigation/) | 💻 [GitHub Repository](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
+### 🚀 [Live Demo](https://prithiga-tech.github.io/WebAR-Multi-Disaster-Emergency-Navigation/) | 💻 [GitHub Repository](https://github.com/Prithiga-tech/WebAR-Emergency-Navigation)
 
 </div>
 
@@ -243,24 +243,16 @@ http://localhost:8080
 ```
 
 > Camera access generally requires HTTPS or localhost. For mobile testing, use the deployed HTTPS website and grant camera permission.
+> 
+## 📸 Project Screenshots
 
-## 📸 Screenshots
-
-Add actual application screenshots to:
-
-```text
-docs/
-└── screenshots/
-    ├── home.png
-    ├── qr-scanner.png
-    ├── floor-plan.png
-    └── navigation.png
-```
+### Home Screen
+![Home Screen](screenshots/home.png)
 
 ## 🌐 Live Demo
 
 **Website:**  
-https://prithiga-tech.github.io/WebAR-Emergency-Navigation/
+https://prithiga-tech.github.io/WebAR-Multi-Disaster-Emergency-Navigation/
 
 **GitHub Repository:**  
 https://github.com/Prithiga-tech/WebAR-Emergency-Navigation
